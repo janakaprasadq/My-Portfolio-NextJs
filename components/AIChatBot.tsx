@@ -4,10 +4,9 @@ import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Bot,
+  MessageSquareCode,
   X,
   Send,
-  Sparkles,
   RotateCcw,
   ExternalLink,
   FileText,
@@ -281,9 +280,9 @@ export default function AIChatBot() {
           </span>
 
           <div className="flex items-center gap-2">
-            <Sparkles size={15} className="text-[#e87a24] animate-pulse" />
+            <MessageSquareCode size={15} className="text-[#e87a24]" />
             <span className="text-xs font-semibold tracking-wide uppercase font-mono text-[#e5ece8]">
-              {isOpen ? "Close AI" : "Ask Janaka AI"}
+              {isOpen ? "Close Chat" : "Ask Janaka"}
             </span>
           </div>
         </motion.button>
@@ -303,7 +302,7 @@ export default function AIChatBot() {
             <div className="px-4 py-3 bg-[#101415] border-b border-[#1e2624] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-7 h-7 bg-[#141a18] border border-[#1e2624] flex items-center justify-center text-[#e87a24]">
-                  <Bot size={15} />
+                  <MessageSquareCode size={15} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">

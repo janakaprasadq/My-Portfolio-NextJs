@@ -11,6 +11,7 @@ export default async function HomePage() {
     const [dbProfile, dbTestimonials] = await Promise.all([
       prisma.profile.findFirst(),
       prisma.testimonial.findMany({
+        where: { isApproved: true },
         orderBy: { createdAt: "desc" },
       }),
     ]);

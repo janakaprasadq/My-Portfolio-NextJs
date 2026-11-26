@@ -57,3 +57,40 @@ export async function deleteTestimonial(id: string) {
   revalidatePath("/admin/testimonials");
   return { success: true };
 }
+
+export async function toggleTestimonialApproval(id: string, isApproved: boolean) {
+  await assertAdminSession();
+  const item = await prisma.testimonial.update({
+    where: { id },
+    data: { isApproved },
+  });
+  revalidatePath("/");
+  revalidatePath("/admin/testimonials");
+  return item;
+}
+
+export async function submitPublicReview(data: TestimonialInput) {
+  const clientName = data.clientName?.trim().slice(0, 80);
+  const clientRole = data.clientRole?.trim().slice(0, 80);
+  const company = data.company?.trim().slice(0, 100);
+  const content = data.content?.trim().slice(0, 1200);
+  const rating = Math.min(5, Math.max(1, Math.round(data.rating || 5)));
+
+  if (!clientName || !clientRole || !company || !content) {
+    throw new Error("Please complete all required fields.");
+  }
+
+  await prisma.testimonial.create({
+    data: {
+      clientName,
+      clientRole,
+      company,
+      content,
+      rating,
+      isApproved: false,
+    },
+  });
+
+  revalidatePath("/admin/testimonials");
+  return { success: true };
+}

@@ -74,6 +74,7 @@ What would you like to explore?`;
 }
 
 export async function POST(req: NextRequest) {
+  let latestMessage = "";
   try {
     const body = await req.json();
     const messages: ChatMessage[] = body.messages || [];
@@ -82,7 +83,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No messages provided" }, { status: 400 });
     }
 
-    const latestMessage = messages[messages.length - 1]?.content || "";
+    latestMessage = messages[messages.length - 1]?.content || "";
     const apiKey = process.env.GEMINI_API_KEY;
 
     // If no API key is provided, gracefully serve the local knowledge base fallback
@@ -128,7 +129,7 @@ export async function POST(req: NextRequest) {
     }));
 
     // Choose modern Gemini models with fallbacks
-    const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+    const modelsToTry = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"];
     let responseStream = null;
     let selectedModel = "";
 
@@ -180,10 +181,13 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (error: unknown) {
-    console.error("Chat API error:", error);
+    console.warn("Chat API error, serving local fallback:", (error as Error)?.message || error);
 
-    // Fallback on error so user never gets a broken UI
-    const fallbackText = "I encountered a temporary connection issue. However, you can review Janaka's full experience, projects, and contact info directly on this site or reach him on WhatsApp: wa.me/94713031383.";
+    // Fallback to local knowledge base so the visitor still gets a helpful answer
+    const fallbackText =
+      latestMessage
+        ? getLocalFallbackResponse(latestMessage)
+        : "I encountered a temporary connection issue. However, you can review Janaka's full experience, projects, and contact info directly on this site or reach him on WhatsApp: wa.me/94713031383.";
     return new Response(fallbackText, {
       headers: { "Content-Type": "text/plain; charset=utf-8" },
       status: 200,

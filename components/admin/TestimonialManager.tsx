@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Testimonial } from "@prisma/client";
-import { Plus, Trash2, Pencil, Save, MessageSquareQuote, Star, X } from "lucide-react";
-import { createTestimonial, updateTestimonial, deleteTestimonial } from "@/app/actions/testimonial-actions";
+import { Plus, Trash2, Pencil, Save, MessageSquareQuote, Star, X, CheckCircle2, EyeOff, Link2, Check } from "lucide-react";
+import { createTestimonial, updateTestimonial, deleteTestimonial, toggleTestimonialApproval } from "@/app/actions/testimonial-actions";
 
 export default function TestimonialManager({ initialData }: { initialData: Testimonial[] }) {
   const [items, setItems] = useState<Testimonial[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const [formData, setFormData] = useState({
     clientName: "",
@@ -59,6 +60,22 @@ export default function TestimonialManager({ initialData }: { initialData: Testi
     }
   };
 
+  const handleToggleApproval = async (item: Testimonial) => {
+    try {
+      const updated = await toggleTestimonialApproval(item.id, !item.isApproved);
+      setItems(items.map((i) => (i.id === item.id ? updated : i)));
+    } catch {
+      alert("Failed to update approval status.");
+    }
+  };
+
+  const copyReviewLink = async () => {
+    const url = `${window.location.origin}/review`;
+    await navigator.clipboard.writeText(url);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -73,12 +90,21 @@ export default function TestimonialManager({ initialData }: { initialData: Testi
         </div>
 
         {!isAdding && !editingId && (
-          <button
-            onClick={() => setIsAdding(true)}
-            className="flex items-center px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-xl text-sm font-semibold transition-all cursor-pointer shadow-lg shadow-primary/20"
-          >
-            <Plus size={16} className="mr-1.5" /> Add Review
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={copyReviewLink}
+              className="flex items-center px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 rounded-xl text-sm font-medium transition-all cursor-pointer"
+            >
+              {copiedLink ? <Check size={15} className="mr-1.5 text-emerald-400" /> : <Link2 size={15} className="mr-1.5 text-primary" />}
+              {copiedLink ? "Copied /review Link" : "Copy /review Link"}
+            </button>
+            <button
+              onClick={() => setIsAdding(true)}
+              className="flex items-center px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-xl text-sm font-semibold transition-all cursor-pointer shadow-lg shadow-primary/20"
+            >
+              <Plus size={16} className="mr-1.5" /> Add Review
+            </button>
+          </div>
         )}
       </div>
 
@@ -204,19 +230,42 @@ export default function TestimonialManager({ initialData }: { initialData: Testi
               </p>
             </div>
 
-            <div className="flex justify-end space-x-2 pt-3 border-t border-white/5">
-              <button
-                onClick={() => startEdit(item)}
-                className="p-1.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg cursor-pointer"
+            <div className="flex items-center justify-between pt-3 border-t border-white/5">
+              <span
+                className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
+                  item.isApproved
+                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                    : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                }`}
               >
-                <Pencil size={15} />
-              </button>
-              <button
-                onClick={() => handleDelete(item.id)}
-                className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg cursor-pointer"
-              >
-                <Trash2 size={15} />
-              </button>
+                {item.isApproved ? "Approved" : "Pending Approval"}
+              </span>
+
+              <div className="flex space-x-2">
+                <button
+                  onClick={() => handleToggleApproval(item)}
+                  title={item.isApproved ? "Hide from homepage" : "Approve for homepage"}
+                  className={`p-1.5 rounded-lg cursor-pointer ${
+                    item.isApproved
+                      ? "text-emerald-400 hover:bg-emerald-500/10"
+                      : "text-amber-400 hover:bg-amber-500/10"
+                  }`}
+                >
+                  {item.isApproved ? <EyeOff size={15} /> : <CheckCircle2 size={15} />}
+                </button>
+                <button
+                  onClick={() => startEdit(item)}
+                  className="p-1.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg cursor-pointer"
+                >
+                  <Pencil size={15} />
+                </button>
+                <button
+                  onClick={() => handleDelete(item.id)}
+                  className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg cursor-pointer"
+                >
+                  <Trash2 size={15} />
+                </button>
+              </div>
             </div>
           </div>
         ))}

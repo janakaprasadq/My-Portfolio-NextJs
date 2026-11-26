@@ -101,11 +101,22 @@ model User {
 
 // Custom Analytics
 model PageView {
-  id        String   @id @default(cuid())
-  path      String
-  country   String?  // Tracked via Vercel headers
-  city      String?  // Tracked via Vercel headers
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  path       String
+  eventType  String   @default("pageview") // "pageview" | "event"
+  sessionId  String?
+  referrer   String?
+  utmSource  String?
+  device     String?  // "Desktop" | "Mobile" | "Tablet"
+  browser    String?
+  durationMs Int?
+  country    String?  // Tracked via Vercel headers
+  city       String?  // Tracked via Vercel headers
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([eventType, path])
+  @@index([sessionId])
 }
 
 // Contact Inquiries / Lead Capture
@@ -128,6 +139,7 @@ model Testimonial {
   content    String
   rating     Int      @default(5)
   avatarUrl  String?
+  isApproved Boolean  @default(true)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }

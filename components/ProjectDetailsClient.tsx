@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Github, ExternalLink, Image as ImageIcon, ChevronDown } from "lucide-react";
 import { Project } from "@prisma/client";
 import ImageViewer from "@/components/ImageViewer";
+import { trackCustomEvent } from "@/components/AnalyticsTracker";
 
 interface Feature {
   label: string;
@@ -122,6 +123,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                     href={project.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackCustomEvent(`/project-demo/${project.id}`)}
                     className="flex items-center justify-between w-full p-3 bg-[#e87a24] text-[#0a0d0e] font-semibold hover:bg-[#f38a38] transition-colors"
                   >
                     <span>LIVE DEMO</span>
@@ -142,6 +144,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackCustomEvent(`/project-github/${project.id}`)}
                     className="flex items-center justify-between w-full p-3 bg-[#141a18] border border-[#1e2624] hover:border-[#2d3834] text-[#81918a] hover:text-[#e5ece8] transition-colors"
                   >
                     <span>SOURCE REPOSITORY</span>
