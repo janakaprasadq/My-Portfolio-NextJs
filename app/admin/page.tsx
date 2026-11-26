@@ -33,12 +33,6 @@ function formatDuration(ms: number): string {
   return `${mins}m ${secs}s`;
 }
 
-function formatDelta(current: number, previous: number): string {
-  if (previous === 0) return current > 0 ? `+${current} this week` : "No prior data";
-  const pct = Math.round(((current - previous) / previous) * 100);
-  return `${pct >= 0 ? "+" : ""}${pct}% vs prev 7d`;
-}
-
 type RangeKey = "7d" | "30d" | "90d";
 
 const RANGE_CONFIG: Record<RangeKey, { days: number; label: string; prevLabel: string }> = {
