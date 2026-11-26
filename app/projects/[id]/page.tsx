@@ -100,7 +100,7 @@ export default async function ProjectDetailsPage({
       },
     });
   } catch (err) {
-    console.error("Database unavailable in /projects/[id], checking static fallback:", err);
+    console.warn("Database unavailable in /projects/[id], checking static fallback:", (err as Error)?.message || err);
   }
 
   if (!project) {

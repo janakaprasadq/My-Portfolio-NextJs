@@ -17,7 +17,7 @@ export default async function HomePage() {
     profile = dbProfile;
     testimonials = dbTestimonials;
   } catch (error) {
-    console.error("Database unavailable, falling back to static data:", error);
+    console.warn("Database unavailable, falling back to static data:", (error as Error)?.message || error);
   }
 
   // Graceful fallback to data.ts so the homepage always renders

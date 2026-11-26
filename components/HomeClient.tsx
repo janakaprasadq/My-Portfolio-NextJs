@@ -89,7 +89,7 @@ export default function HomeClient({
                 </div>
                 <div>
                   <div className="font-mono text-xs text-[#53625b] uppercase">Experience</div>
-                  <div className="font-sans font-medium text-sm text-[#e5ece8] mt-0.5">Zebra Tech & Raahi</div>
+                  <div className="font-sans font-medium text-sm text-[#e5ece8] mt-0.5">Zebra Technologies</div>
                 </div>
                 <div>
                   <div className="font-mono text-xs text-[#53625b] uppercase">Credentials</div>
@@ -149,10 +149,6 @@ export default function HomeClient({
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-[#e5ece8]">Zebra Technologies</span>
                     <span className="font-mono text-[11px] text-[#81918a]">AOSP Intern &bull; 2025</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-medium text-[#e5ece8]">Raahi Startup</span>
-                    <span className="font-mono text-[11px] text-[#81918a]">Backend Dev &bull; 2025&ndash;Present</span>
                   </div>
                 </div>
               </div>

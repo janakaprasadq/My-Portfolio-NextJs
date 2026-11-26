@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import CommandPalette from "@/components/CommandPalette";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import AIChatBot from "@/components/AIChatBot";
 import JsonLd from "@/components/JsonLd";
 import Providers from "@/components/Providers";
 import { prisma } from "@/lib/prisma";
@@ -133,6 +134,7 @@ export default async function RootLayout({
           <Footer />
           <CommandPalette cvUrl={cvUrl} />
           <WhatsAppButton />
+          <AIChatBot />
           <AnalyticsTracker />
         </Providers>
       </body>

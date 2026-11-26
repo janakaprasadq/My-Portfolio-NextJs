@@ -26,7 +26,7 @@ export default async function ProjectsPage() {
       },
     });
   } catch (err) {
-    console.error("Database unavailable in /projects, using static fallback:", err);
+    console.warn("Database unavailable in /projects, using static fallback:", (err as Error)?.message || err);
   }
 
   const activeProjects: Project[] = projects.length > 0 ? projects : staticProjects.map((p, i) => ({

@@ -47,17 +47,6 @@ export const experiences: Experience[] = [
       "Collaborated with cross-functional engineering teams to analyze requirements, debug system issues, and implement robust software enhancements.",
       "Utilized Jira for task management, Confluence for documentation, and Git/Gerrit for version control."
     ]
-  },
-  {
-    id: "raahi",
-    role: "Web Developer",
-    company: "Raahi (Startup Project)",
-    period: "Aug 2025 - Present",
-    description: [
-      "Contributing to the backend development of the company’s core web application using NestJS and TypeScript.",
-      "Designing and implementing RESTful APIs and modular microservice components for scalable architecture.",
-      "Collaborating with the frontend team to ensure seamless API integration and optimal performance."
-    ]
   }
 ];
 
@@ -85,14 +74,20 @@ export const education: Education[] = [
 export const projects: Project[] = [
   {
     id: "ecommerce-mern",
-    title: "E-Commerce Website",
+    title: "Vibewear – Apparel E-Commerce & Custom DTF Printing Platform",
     category: "Full Stack",
-    description: "A full-stack MERN e-commerce platform with authentication and payments.",
-    longDescription: "Built a robust full-stack MERN e-commerce platform featuring user authentication, a comprehensive admin dashboard, Stripe-based payment processing, and real-time order tracking.",
-    techStack: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Cloudinary", "Stripe"],
-    imageUrl: "/images/ecommerce.png",
-    features: ["User Authentication", "Admin Dashboard", "Stripe Payment Gateway", "Order Tracking", "Cloudinary Image Hosting"],
-    liveDemoUrl: "https://vibewear.lk/"
+    description: "Commercial apparel storefront and custom DTF printing & sticker service platform built with Next.js, Supabase, and Tailwind CSS.",
+    longDescription: "Architected and launched the 2026 Vibewear digital commerce platform using Next.js, TypeScript, Tailwind CSS, and Supabase (Auth, PostgreSQL, and Storage). Beyond standard streetwear e-commerce with cart, order tracking, and an admin catalog dashboard, the platform integrates custom Direct-to-Film (DTF) printing, embroidery, and sticker application service workflows for both retail and B2B clients.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Nodemailer"],
+    imageUrl: "/images/vibewear-cover.png",
+    features: ["Apparel E-Commerce Storefront", "Custom DTF & Embroidery Services", "Supabase Auth & Storage", "Admin Order & Catalog Dashboard"],
+    liveDemoUrl: "https://vibewear.lk/",
+    githubUrl: "https://github.com/janakaprasadq/Vibewear-New-2026.git",
+    gallery: [
+      "/images/vibewear-cover.png",
+      "/images/vibewear-dtf.png",
+      "/images/ecommerce.png"
+    ]
   },
   {
     id: "pos-system",
@@ -153,14 +148,19 @@ export const projects: Project[] = [
   },
   {
     id: "software-company",
-    title: "Voxicore Software Company Website",
+    title: "Voxicore Solutions – Software Company Website",
     category: "Full Stack",
-    description: "Next.js based software company website",
-    longDescription: "Designed and developed a modern, high-performance corporate website for Voxicore using Next.js. The platform features a responsive design, SEO-optimized pages, and a seamless user experience to effectively showcase the company's software solutions and services.",
-    techStack: ["Next.js", "HTML", "CSS", "JavaScript"],
+    description: "Modern corporate website and service showcase for Voxicore Solutions built with Next.js 16, React 19, and Tailwind CSS v4.",
+    longDescription: "Designed and engineered the official corporate web platform for Voxicore Solutions using Next.js 16, React 19, and Tailwind CSS v4. The site presents software engineering services, enterprise product offerings, and interactive inquiry workflows powered by Nodemailer, with SEO-optimized metadata and responsive layouts across all viewports.",
+    techStack: ["Next.js 16", "React 19", "Tailwind CSS v4", "Nodemailer", "Lucide Icons"],
     imageUrl: "/images/voxicore.png",
-    features: ["SEO Optimization", "Content Management", "Responsive UI"],
-    liveDemoUrl: "https://www.voxicore.com/"
+    features: ["Corporate Service Showcase", "Automated Inquiry Mailing", "SEO Optimization", "Responsive UI"],
+    liveDemoUrl: "https://www.voxicore.com/",
+    githubUrl: "https://github.com/janakaprasadq/voxicore-solutions.git",
+    gallery: [
+      "/images/voxicore.png",
+      "/images/voxicore1.png"
+    ]
   },
   {
     id: "photo-landing-2",
@@ -225,6 +225,78 @@ export const projects: Project[] = [
       "/images/invoice2.png",
       "/images/invoice3.png",
       "/images/invoice4.png"
+    ]
+  },
+  {
+    id: "nool-tailor-app",
+    title: "Nool – Offline-First Tailor Shop Mobile App",
+    category: "Mobile",
+    description: "Local-first React Native (Expo) mobile app for Sri Lankan tailor shops with measurements, order tracking, clothes rental, and PDF billing.",
+    longDescription: "Built Nool, an offline-first mobile application tailored for Sri Lankan tailoring businesses using Expo SDK, Expo Router, NativeWind v4, and expo-sqlite in WAL mode. Tailors can manage customer profiles, custom garment measurements (saree blouse, shirt, trousers, frock), order due dates with push notifications, clothes rental inventory, and shareable branded PDF bills—with optional Supabase cloud backup.",
+    techStack: ["React Native", "Expo", "Expo Router", "NativeWind", "expo-sqlite", "Supabase", "TypeScript"],
+    imageUrl: "/images/nool-cover.png",
+    features: ["Offline-First SQLite (WAL)", "Garment Measurement Profiles", "PDF Bill Generation & Sharing", "Order Due-Date Notifications", "Clothes Rental Module"],
+    githubUrl: "https://github.com/janakaprasadq/Tailor-Shop.git",
+    gallery: [
+      "/images/nool-cover.png",
+      "/images/nool-mockup.png"
+    ]
+  },
+  {
+    id: "medflow-clinic-os",
+    title: "MedFlow Clinic OS – Offline-First EMR & Pharmacy System",
+    category: "Desktop",
+    description: "Electron & Spring Boot desktop EMR and pharmacy inventory system featuring 60-second consultations, FEFO batching, and allergy safety interlocks.",
+    longDescription: "Engineered MedFlow Clinic OS, a production-grade offline-first Electronic Medical Record (EMR) and Pharmacy Management System for GP clinics and dispensaries. Packaged as an Electron 31 desktop application bundling a Spring Boot 3.3 (Java 21) backend and React 18 frontend, it supports 3-column 60-second doctor consultations, FEFO pharmacy batch allocation, allergy safety interlocks, 80mm/58mm thermal printing, and an offline-to-cloud transactional outbox sync engine.",
+    techStack: ["Electron", "React 18", "Tailwind CSS", "Spring Boot 3", "Java 21", "SQLite", "PostgreSQL"],
+    imageUrl: "/images/medflow-cover.png",
+    features: ["60-Second Consultation Workspace", "FEFO Pharmacy Batch Engine", "Allergy Safety Interlock", "Thermal Receipt & Dosage Stickers", "Transactional Outbox Cloud Sync"],
+    gallery: [
+      "/images/medflow-cover.png",
+      "/images/medflow-2.png"
+    ]
+  },
+  {
+    id: "voxicounter-pos",
+    title: "VoxiCounter POS – Hybrid Offline-First & Cloud Retail Platform",
+    category: "Full Stack",
+    description: "Multi-tier retail POS ecosystem combining a JavaFX offline terminal, Spring Boot cloud sync API, and React web admin portal.",
+    longDescription: "Built VoxiCounter POS, a hybrid offline-first retail Point of Sale and multi-branch cloud management ecosystem. Cashiers operate with zero downtime on a Java 21 / JavaFX 21 desktop terminal backed by SQLite (WAL mode) and RSA-2048 hardware-locked licensing, while background daemons perform two-way synchronization with a multi-tenant Spring Boot 3 Cloud API and a React 18 + Vite web admin dashboard.",
+    techStack: ["Java 21", "JavaFX 21", "Spring Boot 3", "React 18", "Vite", "Tailwind CSS", "SQLite", "PostgreSQL"],
+    imageUrl: "/images/voxicounter-cover.png",
+    features: ["Offline JavaFX Checkout Terminal", "Two-Way Cloud Sync Daemons", "Multi-Branch Web Admin Portal", "Remote Terminal Revocation", "58mm/80mm Thermal Printing"],
+    githubUrl: "https://github.com/janakaprasadq/VoxiCounter-POS.git",
+    gallery: [
+      "/images/voxicounter-cover.png",
+      "/images/voxicounter-icons.png"
+    ]
+  },
+  {
+    id: "gbcsl-platform",
+    title: "GBCSL – Green Building Council Digital Platform",
+    category: "Full Stack",
+    description: "Enterprise digital transformation platform for the Green Building Council of Sri Lanka with Next.js, NestJS, Prisma, and Supabase.",
+    longDescription: "Engineered a unified Turborepo monorepo platform for the Green Building Council of Sri Lanka (GBCSL), transitioning building certification, product directory, CPD education, and committee workflows from manual processes to a modern web ecosystem. Powered by Next.js 16, React 19, NestJS, Prisma, and hybrid Supabase Auth + RBAC.",
+    techStack: ["Next.js 16", "React 19", "NestJS", "Prisma", "Supabase", "PostgreSQL", "Tailwind CSS", "Turborepo"],
+    imageUrl: "/images/gbcsl-cover.jpg",
+    features: ["Hybrid Supabase + NestJS RBAC", "Building Certification Workflows", "Course & Event Enrollment", "Role-Based Analytics & News CMS"],
+    gallery: [
+      "/images/gbcsl-cover.jpg",
+      "/images/gbcsl-2.png"
+    ]
+  },
+  {
+    id: "carelix-nursing",
+    title: "Carelix Nursing – Home Healthcare & Nursing Services Website",
+    category: "Frontend",
+    description: "SEO-optimized healthcare and home nursing services web platform built with Next.js, Tailwind CSS, Resend, and JSON-LD structured data.",
+    longDescription: "Designed and developed the web presence for Carelix Nursing, a home healthcare and post-surgery nursing provider in Kuala Lumpur & Selangor. Built with Next.js, React, and Tailwind CSS, the site features interactive service showcases (home nursing, physiotherapy, post-surgery care, specialist therapy), Resend-powered inquiry emails, and technical SEO with LocalBusiness & HealthcareService JSON-LD schemas.",
+    techStack: ["Next.js", "React", "Tailwind CSS", "Resend", "JSON-LD SEO"],
+    imageUrl: "/images/carelix-cover.png",
+    features: ["Interactive Healthcare Service Showcase", "LocalBusiness & HealthcareService JSON-LD", "OpenGraph & Social Rich Previews", "Resend Email Inquiry Integration"],
+    gallery: [
+      "/images/carelix-cover.png",
+      "/images/carelix-services.png"
     ]
   },
 ];

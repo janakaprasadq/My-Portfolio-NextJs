@@ -56,10 +56,7 @@ export default function ProjectsList({ initialProjects }: ProjectsListProps) {
           >
             <div>
               {/* TOP SPEC BAR */}
-              <div className="p-3 bg-[#101415] border-b border-[#1e2624] flex items-center justify-between text-xs font-mono">
-                <span className="text-[#e87a24] font-semibold">
-                  PRJ // {String(idx + 1).padStart(2, "0")}
-                </span>
+              <div className="p-3 bg-[#101415] border-b border-[#1e2624] flex items-center justify-end text-xs font-mono">
                 <span className="text-[#81918a] uppercase text-[10px]">
                   {project.category}
                 </span>
@@ -72,6 +69,7 @@ export default function ProjectsList({ initialProjects }: ProjectsListProps) {
                     src={project.imageUrl}
                     alt={project.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover opacity-85 group-hover:opacity-100 transition-opacity"
                   />
                 </Link>

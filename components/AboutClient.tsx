@@ -41,6 +41,7 @@ export default function AboutClient({
                 src="/images/profile.png"
                 alt={profile.name}
                 fill
+                sizes="(max-width: 1024px) 100vw, 400px"
                 className="object-cover opacity-90"
               />
             </div>

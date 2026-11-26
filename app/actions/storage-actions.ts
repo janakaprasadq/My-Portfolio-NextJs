@@ -54,10 +54,11 @@ export async function uploadCV(formData: FormData) {
   // Upload new PDF
   const timestamp = Date.now();
   const filePath = `cv/resume_${timestamp}.pdf`;
+  const fileBuffer = Buffer.from(await file.arrayBuffer());
 
   const { error: uploadError } = await supabase.storage
     .from(BUCKET)
-    .upload(filePath, file, { contentType: "application/pdf", upsert: true });
+    .upload(filePath, fileBuffer, { contentType: "application/pdf", upsert: true });
 
   if (uploadError) throw new Error(uploadError.message);
 
@@ -104,10 +105,11 @@ export async function uploadImage(formData: FormData) {
 
   const safeFileName = `${crypto.randomUUID()}.${rawExt}`;
   const filePath = `uploads/${safeFileName}`;
+  const fileBuffer = Buffer.from(await file.arrayBuffer());
 
   const { error } = await supabase.storage
     .from(BUCKET)
-    .upload(filePath, file, {
+    .upload(filePath, fileBuffer, {
       contentType: file.type,
       upsert: false,
     });

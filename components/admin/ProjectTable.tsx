@@ -82,6 +82,7 @@ export default function ProjectTable({ projects }: ProjectTableProps) {
                           src={project.imageUrl}
                           alt={project.title}
                           fill
+                          sizes="80px"
                           className="object-cover"
                         />
                       </div>

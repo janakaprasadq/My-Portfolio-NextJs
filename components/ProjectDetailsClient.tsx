@@ -56,6 +56,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
             src={project.imageUrl}
             alt={project.title}
             fill
+            sizes="(max-width: 1200px) 100vw, 1152px"
             className="object-cover opacity-80"
             priority
           />

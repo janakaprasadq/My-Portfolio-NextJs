@@ -89,6 +89,7 @@ export default function ImageViewer({ isOpen, onClose, images }: ImageViewerProp
                                     src={images[currentIndex]}
                                     alt={`Project Image ${currentIndex + 1}`}
                                     fill
+                                    sizes="100vw"
                                     className="object-contain"
                                     priority
                                 />

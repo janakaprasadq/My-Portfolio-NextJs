@@ -52,6 +52,7 @@ export default function ImageUpload({ value, onChange, label, bucket = "portfoli
               src={value}
               alt="Preview"
               fill
+              sizes="(max-width: 1024px) 100vw, 33vw"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2">
