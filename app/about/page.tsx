@@ -4,6 +4,8 @@ import AboutClient from "@/components/AboutClient";
 import { personalInfo, experiences as staticExperiences, education as staticEducation, skills as staticSkills } from "@/data";
 import { Profile, Experience, Education, SkillCategory } from "@prisma/client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "About Me",
   description:

@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import ProjectTable from "@/components/admin/ProjectTable";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminProjectsPage() {
   const projects = await prisma.project.findMany({
     orderBy: {

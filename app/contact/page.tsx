@@ -4,6 +4,8 @@ import ContactClient from "@/components/ContactClient";
 import { personalInfo } from "@/data";
 import { Profile } from "@prisma/client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Contact & Hire Me",
   description:

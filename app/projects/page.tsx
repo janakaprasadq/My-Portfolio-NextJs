@@ -5,6 +5,8 @@ import ProjectsList from "@/components/ProjectsList";
 import { projects as staticProjects } from "@/data";
 import { Project } from "@prisma/client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Projects",
   description:

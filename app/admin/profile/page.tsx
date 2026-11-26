@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import ProfileForm from "@/components/admin/ProfileForm";
 import { notFound } from "next/navigation";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminProfilePage() {
   const profile = await prisma.profile.findFirst();
 

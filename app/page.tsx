@@ -3,6 +3,8 @@ import HomeClient from "@/components/HomeClient";
 import { personalInfo } from "@/data";
 import { Profile, Testimonial } from "@prisma/client";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   let profile: Profile | null = null;
   let testimonials: Testimonial[] = [];

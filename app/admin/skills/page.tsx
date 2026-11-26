@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import SkillsManager from "@/components/admin/SkillsManager";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminSkillsPage() {
   const skillCategories = await prisma.skillCategory.findMany({
     orderBy: {
